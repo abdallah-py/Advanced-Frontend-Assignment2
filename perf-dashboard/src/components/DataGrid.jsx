@@ -1,3 +1,5 @@
+import { useCallback, useMemo } from 'react';
+import { FixedSizeList as List } from 'react-window';
 import EmployeeRow from './EmployeeRow';
 
 const COLUMNS = [
@@ -20,6 +22,24 @@ export default function DataGrid({
   sortDir,
   onSort,
 }) {
+  // O(1) lookup instead of scanning the array with .includes() for every row
+  const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
+
+  const Row = useCallback(
+    ({ index, style }) => {
+      const emp = rows[index];
+      return (
+        <EmployeeRow
+          style={style}
+          employee={emp}
+          isSelected={selectedSet.has(emp.id)}
+          onToggleSelect={onToggleSelect}
+        />
+      );
+    },
+    [rows, selectedSet, onToggleSelect]
+  );
+
   return (
     <div className="grid-wrapper">
       <div className="grid-row grid-header">
@@ -41,14 +61,14 @@ export default function DataGrid({
         })}
       </div>
 
-      {rows.map((emp) => (
-        <EmployeeRow
-          key={emp.id}
-          employee={emp}
-          isSelected={selectedIds.includes(emp.id)}
-          onToggleSelect={onToggleSelect}
-        />
-      ))}
+      <List
+        height={528}
+        itemCount={rows.length}
+        itemSize={44}
+        width="100%"
+      >
+        {Row}
+      </List>
     </div>
   );
 }
