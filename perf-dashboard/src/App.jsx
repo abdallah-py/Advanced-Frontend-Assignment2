@@ -7,10 +7,19 @@ export default function App() {
   const [search, setSearch] = useState('');
   const [department, setDepartment] = useState('All');
   const [sortBy, setSortBy] = useState('id');
+  const [sortDir, setSortDir] = useState('asc');
   const [selectedIds, setSelectedIds] = useState([]);
   const [activeTab, setActiveTab] = useState('grid');
 
   // Unmemoized filtering & sorting — runs on EVERY render
+  const handleSort = (column) => {
+    if (sortBy === column) {
+        setSortDir((prev) => (prev === 'asc' ? 'desc' : 'asc'));
+    } else {
+        setSortBy(column);
+        setSortDir(['salary', 'bonus', 'rating'].includes(column) ? 'desc' : 'asc');
+    }
+    };
   const query = search.trim().toLowerCase();
   const filteredRows = EMPLOYEES.filter((emp) => {
     const matchDept = department === 'All' || emp.department === department;
@@ -21,11 +30,22 @@ export default function App() {
       emp.location.toLowerCase().includes(query);
     return matchDept && matchQuery;
   }).sort((a, b) => {
-    if (sortBy === 'name') return a.name.localeCompare(b.name);
-    if (sortBy === 'salary') return b.salary - a.salary;
-    if (sortBy === 'rating') return b.rating - a.rating;
-    return a.id - b.id;
-  });
+    let result = 0;
+    if (sortBy === 'id') result = a.id - b.id;
+    else if (sortBy === 'name') result = a.name.localeCompare(b.name);
+    else if (sortBy === 'department') result = a.department.localeCompare(b.department);
+    else if (sortBy === 'role') result = a.role.localeCompare(b.role);
+    else if (sortBy === 'location') result = a.location.localeCompare(b.location);
+    else if (sortBy === 'salary') result = a.salary - b.salary;
+    else if (sortBy === 'bonus') {
+        const bonusA = Math.round(a.salary * (a.rating / 50));
+        const bonusB = Math.round(b.salary * (b.rating / 50));
+        result = bonusA - bonusB;
+    } else if (sortBy === 'rating') result = a.rating - b.rating;
+    else if (sortBy === 'status') result = a.status.localeCompare(b.status);
+
+    return sortDir === 'asc' ? result : -result;
+    });
 
   // Unmemoized KPI & chart stats — runs on EVERY render
   const totalPayroll = filteredRows.reduce((sum, emp) => sum + emp.salary, 0);
@@ -96,19 +116,16 @@ export default function App() {
           <option value="Operations">Operations</option>
           <option value="HR">HR</option>
         </select>
-        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-          <option value="id">Sort: ID</option>
-          <option value="name">Sort: Name</option>
-          <option value="salary">Sort: Salary (High–Low)</option>
-          <option value="rating">Sort: Rating (High–Low)</option>
-        </select>
       </div>
 
       {activeTab === 'grid' ? (
         <DataGrid
           rows={filteredRows}
-          selectedIds={selectedIds}
-          onToggleSelect={handleToggleSelect}
+        selectedIds={selectedIds}
+        onToggleSelect={handleToggleSelect}
+        sortBy={sortBy}
+        sortDir={sortDir}
+        onSort={handleSort}
         />
       ) : (
         <AnalyticsTab rows={filteredRows} />

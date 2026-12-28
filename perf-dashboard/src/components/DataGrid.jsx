@@ -1,11 +1,44 @@
 import EmployeeRow from './EmployeeRow';
 
-export default function DataGrid({ rows, selectedIds, onToggleSelect }) {
+const COLUMNS = [
+  { key: 'id', label: 'ID' },
+  { key: 'name', label: 'Name' },
+  { key: 'department', label: 'Department' },
+  { key: 'role', label: 'Role' },
+  { key: 'location', label: 'Location' },
+  { key: 'salary', label: 'Salary' },
+  { key: 'bonus', label: 'Bonus' },
+  { key: 'rating', label: 'Rating' },
+  { key: 'status', label: 'Status' },
+];
+
+export default function DataGrid({
+  rows,
+  selectedIds,
+  onToggleSelect,
+  sortBy,
+  sortDir,
+  onSort,
+}) {
   return (
     <div className="grid-wrapper">
       <div className="grid-row grid-header">
-        <div></div><div>ID</div><div>Name</div><div>Department</div><div>Role</div>
-        <div>Location</div><div>Salary</div><div>Bonus</div><div>Rating</div><div>Status</div>
+        <div></div>
+        {COLUMNS.map((col) => {
+          const isActive = sortBy === col.key;
+          const arrow = isActive ? (sortDir === 'asc' ? ' ▲' : ' ▼') : ' ⇅';
+          return (
+            <button
+              key={col.key}
+              type="button"
+              className={`sort-header ${isActive ? 'active' : ''}`}
+              onClick={() => onSort(col.key)}
+            >
+              <span>{col.label}</span>
+              <span className="sort-icon">{arrow}</span>
+            </button>
+          );
+        })}
       </div>
 
       {rows.map((emp) => (
