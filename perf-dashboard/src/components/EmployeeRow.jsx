@@ -1,8 +1,10 @@
-export default function EmployeeRow({ employee, isSelected, onToggleSelect }) {
+import { memo } from 'react';
+
+function EmployeeRow({ employee, isSelected, onToggleSelect, style }) {
   const annualBonus = Math.round(employee.salary * (employee.rating / 50));
 
   return (
-    <div className={`grid-row ${isSelected ? 'selected' : ''}`}>
+    <div style={style} className={`grid-row ${isSelected ? 'selected' : ''}`}>
       <div>
         <input
           type="checkbox"
@@ -27,3 +29,5 @@ export default function EmployeeRow({ employee, isSelected, onToggleSelect }) {
     </div>
   );
 }
+
+export default memo(EmployeeRow);
