@@ -117,7 +117,7 @@ export default function App() {
           <option value="HR">HR</option>
         </select>
       </div>
-
+ 
       {activeTab === 'grid' ? (
         <DataGrid
           rows={filteredRows}
