@@ -111,7 +111,7 @@ export default function App() {
           onToggleSelect={handleToggleSelect}
         />
       ) : (
-        <AnalyticsTab departmentStats={departmentStats} />
+        <AnalyticsTab rows={filteredRows} />
       )}
     </div>
   );

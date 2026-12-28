@@ -183,3 +183,45 @@ body {
   text-align: center;
   color: #6b7280;
 }
+.analytics-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.insights-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.insight-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid #2563eb;
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.insight-card span {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.insight-card strong {
+  font-size: 1.2rem;
+  color: #111827;
+}
+
+.insight-card small {
+  font-size: 0.78rem;
+  color: #059669;
+  font-weight: 500;
+}
+
+.chart-card-wide {
+  grid-column: 1 / -1;
+}
