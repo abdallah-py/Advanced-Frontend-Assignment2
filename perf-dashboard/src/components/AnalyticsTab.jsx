@@ -16,7 +16,7 @@ export default function AnalyticsTab({ departmentStats }) {
         <ResponsiveContainer width="100%" height={320}>
           <BarChart data={departmentStats}>
             <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="department" />
+            <XAxis dataKey="department" interval={0} tick={{ fontSize: 12 }} />
             <YAxis />
             <Tooltip />
             <Bar dataKey="count" fill="#2563eb" radius={[6, 6, 0, 0]} />
@@ -29,8 +29,8 @@ export default function AnalyticsTab({ departmentStats }) {
         <ResponsiveContainer width="100%" height={320}>
           <BarChart data={departmentStats}>
             <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="department" />
-            <YAxis />
+            <XAxis dataKey="department" interval={0} tick={{ fontSize: 12 }} />
+            <YAxis tickFormatter={(v) => `$${Math.round(v / 1000)}k`} />
             <Tooltip formatter={(value) => `$${value.toLocaleString()}`} />
             <Bar dataKey="avgSalary" fill="#10b981" radius={[6, 6, 0, 0]} />
           </BarChart>
