@@ -2,6 +2,9 @@
 
 React + Vite app for Assignment 2 (Advanced Frontend). Displays 3,000 employee records with search, department filtering, column sorting, row selection checkboxes, KPI cards, and a Recharts analytics tab.
 
+<img width="1895" height="867" alt="image" src="https://github.com/user-attachments/assets/dc4ec425-a201-40ed-a06a-84f6d58f30e9" />
+
+
 ## Branches
 
 - `main` - initial unoptimized version
